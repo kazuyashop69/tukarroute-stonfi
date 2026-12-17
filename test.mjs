@@ -1,0 +1,13 @@
+import assert from "node:assert";
+import { toUnits, fromUnits, ASSETS } from "./lib.mjs";
+assert.equal(toUnits("1", 9), "1000000000");
+assert.equal(toUnits("0,5", 6), "500000");
+assert.equal(toUnits("10.25", 6), "10250000");
+assert.equal(fromUnits("755709", 6), "0.755709");
+assert.equal(fromUnits("1000000000", 9), "1");
+assert.equal(fromUnits("748151", 6), "0.748151");
+assert.throws(() => toUnits("0", 9));
+assert.throws(() => toUnits("-1", 9));
+assert.throws(() => toUnits("1.1234567", 6));
+assert.equal(ASSETS.USDT.decimals, 6);
+console.log("OK: 10 assertion unit-conversion lolos");

@@ -1,0 +1,17 @@
+{
+  "description": "Indonesian-language TON/USDT swap quote and route simulator built on the public STON.fi REST API. No wallet, no signing, no deposit.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "tukarroute-stonfi-mvp",
+  "private": true,
+  "scripts": {
+    "quote": "node cli.mjs",
+    "smoke": "node cli.mjs 1 && node cli.mjs 10 --reverse && node cli.mjs --ladder",
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT"
+}
